@@ -14,13 +14,14 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Inter', 'sans-serif'],
+        display: ['Prata', 'serif'],
+        body: ['Work Sans', 'sans-serif'],
       },
       colors: {
         navy: 'var(--navy)',
         blue: 'var(--blue)',
         cream: 'var(--cream)',
+        paper: 'var(--paper)',
         yellow: 'var(--yellow)',
         coral: 'var(--coral)',
         lavender: 'var(--lavender)',
