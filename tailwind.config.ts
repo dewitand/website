@@ -13,7 +13,20 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['Playfair Display', 'serif'],
+        body: ['Inter', 'sans-serif'],
+      },
       colors: {
+        navy: 'var(--navy)',
+        blue: 'var(--blue)',
+        cream: 'var(--cream)',
+        yellow: 'var(--yellow)',
+        coral: 'var(--coral)',
+        lavender: 'var(--lavender)',
+        teal: 'var(--teal)',
+        green: 'var(--green)',
+        pink: 'var(--pink)',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

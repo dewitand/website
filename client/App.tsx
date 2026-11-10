@@ -1,30 +1,33 @@
 import "./global.css";
-
-import { Toaster } from "@/components/ui/toaster";
 import { createRoot } from "react-dom/client";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const nav = [{ label: "Companies", href: "/companies" }, { label: "Leaders", href: "/leaders" }, { label: "About", href: "/about" }, { label: "Insights", href: "/insights" }];
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  useEffect(() => { const update = () => setScrolled(window.scrollY > 80); update(); window.addEventListener("scroll", update); return () => window.removeEventListener("scroll", update); }, []);
+  useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [location.pathname]);
+  return <><header className="site-header"><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit and home">{scrolled ? <><span className="monogram">dw<span>&amp;</span></span></> : <>de wit<span>&amp;</span></>}</Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/book">Book a call <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/book">Book a call<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/book">Book a call <ArrowRight size={17} /></Link></div></>;
+}
+
+function SiteFooter() {
+  return <footer className="footer"><div className="container footer-grid"><div><Link className="footer-logo" to="/">de wit<span>&amp;</span></Link><p>Better leadership starts<br />with understanding.</p></div><div><span className="footer-label">EXPLORE</span><Link to="/companies">For companies</Link><Link to="/leaders">For leaders</Link><Link to="/about">About</Link><Link to="/insights">Insights</Link></div><div><span className="footer-label">GET IN TOUCH</span><Link to="/book">Book a discovery call</Link><span>[Email to confirm]</span><span>[LinkedIn to confirm]</span><span>[Location to confirm]</span></div><div className="footer-amp">&amp;</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} de Wit&amp;. All rights reserved.</span><Link to="/privacy">Privacy</Link></div></footer>;
+}
+
+function Placeholder() {
+  const location = useLocation();
+  const name = location.pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " ") || "This page";
+  return <main className="placeholder container"><span className="eyebrow">DE WIT&amp; / COMING NEXT</span><h1>{name}</h1><p>This page is being prepared. In the meantime, explore the homepage and continue the conversation.</p><Link className="button button-primary" to="/">Back to home <ArrowRight size={17} /></Link></main>;
+}
+
+function App() {
+  return <BrowserRouter><SiteHeader /><Routes><Route path="/" element={<Index />} /><Route path="*" element={<Placeholder />} /></Routes><SiteFooter /></BrowserRouter>;
+}
 
 createRoot(document.getElementById("root")!).render(<App />);
