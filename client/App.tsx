@@ -4,19 +4,34 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-do
 import { ArrowRight, Menu, X } from "lucide-react";
 import Index from "./pages/Index";
 
-const nav = [{ label: "Companies", href: "/companies" }, { label: "Leaders", href: "/leaders" }, { label: "About", href: "/about" }, { label: "Insights", href: "/insights" }];
+const nav = [
+  { label: "Companies", href: "/companies" },
+  { label: "Leaders", href: "/leaders" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
+];
+
+const siteSettings = {
+  contactEmail: "",
+  linkedin: "",
+  location: "",
+};
 
 function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  useEffect(() => { const update = () => setScrolled(window.scrollY > 80); update(); window.addEventListener("scroll", update); return () => window.removeEventListener("scroll", update); }, []);
-  useEffect(() => { setOpen(false); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); else window.scrollTo(0, 0); }, [location.pathname, location.hash]);
-  return <><header className="site-header"><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home">{scrolled ? <><img className="monogram" src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F1f6ee9d8781a499291a0a4224fa79e2e?format=webp&amp;width=800&amp;height=1200" alt="" /></> : <>de Wit<span>&amp;</span></>}</Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/book">Book a call <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/book">Book a call<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/book">Book a call <ArrowRight size={17} /></Link></div></>;
+
+  useEffect(() => {
+    setOpen(false);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+
+  return <><header className="site-header"><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home">de Wit<span>&amp;</span></Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/book">Book a call <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/book">Book a call<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/book">Book a call <ArrowRight size={17} /></Link></div></>;
 }
 
 function SiteFooter() {
-  return <footer className="footer"><div className="container footer-grid"><div><Link className="footer-logo" to="/">de Wit<span>&amp;</span></Link><p>Better leadership starts<br />with understanding.</p></div><div><span className="footer-label">EXPLORE</span><Link to="/companies">For companies</Link><Link to="/leaders">For leaders</Link><Link to="/about">About</Link><Link to="/insights">Insights</Link></div><div><span className="footer-label">GET IN TOUCH</span><Link to="/book">Book a discovery call</Link><span>[Email to confirm]</span><span>[LinkedIn to confirm]</span><span>[Location to confirm]</span></div><div className="footer-amp">&amp;</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} de Wit&amp;. All rights reserved.</span><Link to="/privacy">Privacy</Link></div></footer>;
+  return <footer className="footer"><div className="container footer-grid"><div><Link className="footer-logo" to="/">de Wit<span>&amp;</span></Link><p>Better leadership starts<br />with understanding.</p></div><div><span className="footer-label">EXPLORE</span><Link to="/companies">For companies</Link><Link to="/leaders">For leaders</Link><Link to="/about">About</Link><Link to="/insights">Insights</Link></div><div><span className="footer-label">GET IN TOUCH</span><Link to="/book">Book a discovery call</Link><span>{siteSettings.contactEmail}</span><span>{siteSettings.linkedin}</span><span>{siteSettings.location}</span></div><div aria-hidden="true" /></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} de Wit&amp;. All rights reserved.</span><Link to="/privacy">Privacy</Link></div></footer>;
 }
 
 function Placeholder() {
