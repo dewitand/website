@@ -19,7 +19,15 @@ const siteSettings = {
 
 function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -27,7 +35,7 @@ function SiteHeader() {
     else window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
 
-  return <><header className="site-header"><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home">de Wit<span>&amp;</span></Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/book">Book a call <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/book">Book a call<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/book">Book a call <ArrowRight size={17} /></Link></div></>;
+  return <><header className={`site-header${scrolled ? " is-scrolled" : ""}`}><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home"><span className={`wordmark-full${scrolled ? "" : " is-visible"}`}>de Wit<span>&amp;</span></span><img className={`monogram${scrolled ? " is-visible" : ""}`} src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F1f6ee9d8781a499291a0a4224fa79e2e?format=webp&amp;width=800&amp;height=1200" alt="" /></Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/book">Book a call <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/book">Book a call<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/book">Book a call <ArrowRight size={17} /></Link></div></>;
 }
 
 function SiteFooter() {
