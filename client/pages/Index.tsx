@@ -15,7 +15,15 @@ const programs = [
 ];
 
 function TriangleArt() {
-  return <div className="triangle-art" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>;
+  return <svg className="triangle-art" viewBox="-0.05 -0.05 3.1 3.1" aria-hidden="true">
+    <polygon className="triangle-piece triangle-1" points="2,0 1,1 2,1" fill="#FBC560" />
+    <polygon className="triangle-piece triangle-2" points="2,0 2,1 3,1" fill="#92C2C7" />
+    <polygon className="triangle-piece triangle-3" points="2,1 3,1 3,2" fill="#1B3762" />
+    <polygon className="triangle-piece triangle-4" points="1,1 2,1 1,2" fill="#7ABCCE" />
+    <polygon className="triangle-piece triangle-5" points="0,2 1,1 1,2" fill="#E06E5F" />
+    <polygon className="triangle-piece triangle-6" points="0,2 1,2 1,3" fill="#92C2C7" />
+    <polygon className="triangle-piece triangle-7" points="1,2 2,2 1,3" fill="#E06E5F" />
+  </svg>;
 }
 
 function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
