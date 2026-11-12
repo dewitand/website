@@ -2,16 +2,18 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const logos = ["GMAC", "MBA Roundtable", "Cambridge Judge", "ESADE", "Simmons College", "Berklee"];
+
 const pillars = [
-  { title: "The human link", text: "Different expectations don't have to create distance. Build the understanding that helps people work better together." },
-  { title: "15 years at the door", text: "From admissions to the first job, Camila has watched new talent enter business. That perspective brings context to the conversation." },
-  { title: "From insight to behaviour", text: "Understanding is only the beginning. Turn better conversations into practical habits that move work forward." },
+  { title: "Get to the real issue", text: "Look beyond the immediate symptoms. Identify the decisions, working relationships, or organisational practices holding progress back." },
+  { title: "Connect people with priorities", text: "Help leaders and teams understand what matters, where they contribute, and what they need from one another." },
+  { title: "Put insight to work", text: "Translate the discussion into specific commitments. Review progress, address obstacles, and adjust as circumstances change." },
 ];
-const programs = [
-  { number: "01 / FOR COMPANIES", title: "Leading the next generation", text: "A manager program for leading, keeping and growing the talent arriving now.", link: "/programs/leading-the-next-generation", large: true },
-  { number: "02 / FOR LEADERS", title: "Executive coaching 1:1", text: "Space to think clearly and lead with intention.", link: "/leaders" },
-  { number: "03 / FOR COMPANIES AND LEADERS", title: "Early-career acceleration", text: "Find your direction and build momentum.", link: "/programs/early-career-acceleration" },
-  { number: "04 / FOR COMPANIES", title: "Keynotes and workshops", text: "A fresh conversation for your whole team.", link: "/programs/keynotes-and-workshops" },
+
+const services = [
+  { category: "Strategic advisory", title: "A thought partner for decisions that matter.", text: "Work through strategic choices, organisational obstacles, and commercial priorities with an experienced advisor who connects the discussion to practical action.", action: "Discuss an advisory engagement", link: "/book", large: true },
+  { category: "Executive coaching", title: "Lead effectively as your responsibilities grow.", text: "Strengthen judgment, delegation, and accountability while working through the challenges of your role.", action: "Explore coaching", link: "/leaders", id: "executive-coaching" },
+  { category: "Team development", title: "Improve how your team works together.", text: "Combine individual reflection, strengths-based development, and facilitated sessions to address real team challenges.", action: "Explore team development", link: "/programs/team-development" },
+  { category: "Leadership Lab", title: "Develop managers ready for greater responsibility.", text: "A practical programme focused on ownership, sound decisions, and leading others—with application to a real workplace challenge.", action: "Register your organisation’s interest", link: "/book" },
 ];
 
 function TriangleArt() {
@@ -31,21 +33,80 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: stri
 }
 
 function TwoDoors() {
-  return <section className="doors-section"><div className="container"><div className="doors-intro"><span className="eyebrow">TWO WAYS TO WORK TOGETHER</span><p>Good leadership is a conversation.<br /><em>Let's start yours.</em></p></div><div className="doors"><Link className="door door-company" to="/companies"><span className="door-index">01 / FOR YOUR ORGANISATION</span><div><h3>For companies<span>↗</span></h3><p>Equip your managers to lead, keep and grow the talent arriving now.</p><span className="door-more">Explore company programs <ArrowRight size={17} /></span></div></Link><Link className="door door-leader" to="/leaders"><span className="door-index">02 / FOR YOUR OWN GROWTH</span><div><h3>For leaders<span>↗</span></h3><p>One-to-one coaching for the team you actually have.</p><span className="door-more">Explore coaching <ArrowRight size={17} /></span></div></Link></div></div></section>;
+  return <section className="doors-section"><div className="container">
+    <div className="doors-intro"><span className="eyebrow">TWO WAYS TO WORK TOGETHER</span><h2>Support for the leader. Progress for the organisation.</h2></div>
+    <div className="doors">
+      <Link className="door door-company" to="/#services"><span className="door-index">FOR ORGANISATIONS</span><div><h3>Build the capacity to deliver.<span>↗</span></h3><p>Clarify responsibilities, strengthen managers, and help teams work effectively around shared priorities.</p><span className="door-more">Explore organisational support <ArrowRight size={17} /></span></div></Link>
+      <Link className="door door-leader" to="/#executive-coaching"><span className="door-index">FOR INDIVIDUAL LEADERS</span><div><h3>Make room for better leadership.<span>↗</span></h3><p>A trusted thought partner to work through consequential decisions, strengthen delegation, and navigate greater responsibility.</p><span className="door-more">Explore executive coaching <ArrowRight size={17} /></span></div></Link>
+    </div>
+  </div></section>;
 }
 
 function ProofStrip() {
-  return <section className="proof"><div className="container"><div className="proof-top"><div className="proof-heading"><span className="eyebrow">PERSPECTIVE, BUILT OVER TIME</span><h2>Experience that<br /><em>connects the dots.</em></h2></div><div className="proof-stats"><div><strong>15<span>+</span></strong><p>years of experience</p></div><div><strong>45<span>+</span></strong><p>nationalities</p></div><div><strong>7</strong><p>years building ESADE’s career services</p></div></div></div><div className="logo-row"><span>EXPERIENCE ACROSS</span><div>{logos.map(logo => <span key={logo}>{logo}</span>)}</div></div></div></section>;
+  return <section className="proof"><div className="container">
+    <div className="proof-top">
+      <div className="proof-heading"><span className="eyebrow">PERSPECTIVE, BUILT OVER TIME</span><h2>Experience across organisations, cultures, and careers.</h2><p>Camila brings more than two decades of experience in consulting, organisational leadership, and professional development across North America, Europe, and the Caribbean.</p></div>
+      <div className="proof-stats">
+        <div><h3>Strategic advisory</h3><p>Connecting organisational priorities with practical action.</p></div>
+        <div><h3>Leadership development</h3><p>Designing and facilitating learning grounded in real work.</p></div>
+        <div><h3>International perspective</h3><p>Working across different cultures and organisational settings.</p></div>
+      </div>
+    </div>
+    <div className="logo-row"><span>Selected professional experience</span><div>{logos.map(logo => <span key={logo}>{logo}</span>)}</div></div>
+  </div></section>;
 }
 
 function PersonIntro() {
-  return <section id="camila" className="person-section"><div className="container person-grid"><div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" loading="lazy" /></div><div className="person-copy"><span className="eyebrow">A LITTLE ABOUT CAMILA</span><h2>Meet the person<br />behind de Wit&amp;.</h2><p className="person-lead">A bridge between the people running companies and the people filling them.</p><p>Camila de Wit Giesemann has spent 15+ years at the intersection of education, careers and leadership.</p><p>From business-school admissions to career services and industry advisory, she has seen what happens next.</p><p>Now, she helps people turn that perspective into better ways of working together.</p><Link className="text-link" to="/about">Read her story <ArrowRight size={17} /></Link><span className="video-note">[60-second video to come]</span></div></div></section>;
+  return <section id="camila" className="person-section"><div className="container person-grid">
+    <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" loading="lazy" /></div>
+    <div className="person-copy"><span className="eyebrow">YOUR ADVISOR &amp; THOUGHT PARTNER</span><h2>An outside perspective. A committed working relationship.</h2>
+      <p className="person-lead">Camila combines strategic and commercial experience with a practical understanding of how people develop and organisations work.</p>
+      <p>Her career spans consulting, leadership roles at ESADE Business School, and longstanding work designing and delivering professional development with GMAC.</p>
+      <p>Today, she works with senior leaders and teams to clarify priorities, strengthen leadership, and improve organisational effectiveness.</p>
+      <p>Her approach is direct and collaborative: ask challenging questions, examine assumptions, and agree on action that moves the work forward.</p>
+      <Link className="text-link" to="/about">More about Camila <ArrowRight size={17} /></Link>
+    </div>
+  </div></section>;
 }
 
-function BentoPrograms() {
-  return <section className="program-section"><div className="container"><SectionHeading eyebrow="WAYS TO WORK TOGETHER" title="The right support, for right now." text="Practical coaching and programs for the moments that matter." /><div className="program-grid">{programs.map((program, index) => <Link to={program.link} className={`program-card program-${index + 1} ${program.large ? "program-large" : ""}`} key={program.title}><div className="program-card-top"><span className="eyebrow">{program.number}</span><ArrowUpRight size={21} /></div><div><h3>{program.title}</h3><p>{program.text}</p><span className="program-link">Explore program <ArrowRight size={16} /></span></div></Link>)}</div></div></section>;
+function Services() {
+  return <section id="services" className="program-section"><div className="container">
+    <SectionHeading eyebrow="SERVICES" title="Choose the support your situation calls for." text="Work directly with Camila through a focused engagement or an ongoing advisory relationship." />
+    <div className="program-grid">{services.map((service, index) => <Link id={service.id} to={service.link} className={`program-card program-${index + 1} ${service.large ? "program-large" : ""}`} key={service.category}>
+      <div className="program-card-top"><span className="eyebrow">{service.category}</span><ArrowUpRight size={21} /></div>
+      <div><h3>{service.title}</h3><p>{service.text}</p><span className="program-link">{service.action} <ArrowRight size={16} /></span></div>
+    </Link>)}</div>
+  </div></section>;
 }
 
 export default function Index() {
-  return <main><section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> EXECUTIVE COACHING FOR WHAT'S NEXT</span><h1>Lead the generation<br className="desktop-break" /> that is <em>already here.</em></h1><p>Executive coaching for companies and leaders, from someone who has spent 15 years where new talent enters business.</p><div className="hero-actions"><Link className="button button-primary" to="/book">Book a discovery call <ArrowRight size={17} /></Link><Link className="hero-link" to="/about">Get to know de Wit&amp; <ArrowRight size={16} /></Link></div></div><TriangleArt /></div></section><div id="ways"><TwoDoors /></div><ProofStrip /><section className="pillars-section"><div className="container"><SectionHeading eyebrow="de Wit&amp; approach" title="Why a human link?" text="Three ideas behind every engagement." /><div className="pillar-grid">{pillars.map((pillar, index) => <article className="pillar" key={pillar.title}><div className={`pillar-symbol symbol-${index}`} /><h3>{pillar.title}</h3><p>{pillar.text}</p></article>)}</div></div></section><PersonIntro /><BentoPrograms /><section className="testimonial"><div className="container testimonial-grid"><div><span className="eyebrow">KIND WORDS</span><h2>Good work begins<br />with <em>being heard.</em></h2></div><div className="quotes"><blockquote><p>“[Testimonial to confirm with Camila]”</p><footer>[Name to confirm] <span>— [Title to confirm]</span></footer></blockquote><blockquote><p>“[Testimonial to confirm with Camila]”</p><footer>[Name to confirm] <span>— [Title to confirm]</span></footer></blockquote></div></div></section><section className="final-cta"><div className="container final-inner"><div><span className="eyebrow">LET'S START A CONVERSATION</span><h2>Thirty minutes. No deck.<br /><em>Just your situation.</em></h2><p>A good place to begin is wherever you are.</p></div><div className="final-actions"><Link className="button button-primary" to="/book">Book a discovery call <ArrowRight size={17} /></Link><Link className="text-link" to="/assessment">Not sure yet? Take the 2-minute assessment <ArrowRight size={16} /></Link></div><span className="cta-triangle" /></div></section></main>;
+  return <main>
+    <section className="hero"><div className="container hero-grid"><div className="hero-copy">
+      <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> STRATEGIC ADVISORY &amp; LEADERSHIP DEVELOPMENT</span>
+      <h1>Build the leadership <em>your strategy needs.</em></h1>
+      <p>When decisions stall, teams lose focus, or too much depends on a few people, progress slows. Camila de Wit helps leaders address these obstacles and build the capability to move forward.</p>
+      <div className="hero-actions"><Link className="button button-primary" to="/book">Discuss your priorities <ArrowRight size={17} /></Link><Link className="hero-link" to="/#services">Explore our services <ArrowRight size={16} /></Link></div>
+    </div><TriangleArt /></div></section>
+    <TwoDoors />
+    <ProofStrip />
+    <section className="pillars-section"><div className="container">
+      <SectionHeading eyebrow="THE APPROACH" title="Understand the problem. Make the work count." text="Every engagement starts with what the leader or organisation needs to accomplish—and what is getting in the way." />
+      <div className="pillar-grid">{pillars.map((pillar, index) => <article className="pillar" key={pillar.title}><div className={`pillar-symbol symbol-${index}`} /><span className="eyebrow">0{index + 1}</span><h3>{pillar.title}</h3><p>{pillar.text}</p></article>)}</div>
+    </div></section>
+    <PersonIntro />
+    <Services />
+    <section id="leadership-lab" className="feature-section"><div className="container feature-grid">
+      <div><span className="eyebrow">THE LEADERSHIP LAB</span><h2>Help capable managers become effective organisational leaders.</h2></div>
+      <div className="feature-copy"><p>Technical expertise and strong individual performance do not automatically prepare someone to lead others.</p><p>The Leadership Lab helps managers broaden their perspective, exercise judgment, and influence beyond their immediate responsibilities. Leading people with different expectations and experience is part of that work.</p><p>Participants bring a real organisational challenge and develop a practical action plan they can take back to the workplace.</p><p>We are speaking with employers interested in shaping and participating in the first programme.</p><Link className="button button-primary" to="/book">Discuss the Leadership Lab <ArrowRight size={17} /></Link></div>
+    </div></section>
+    <section className="strengths-section"><div className="container feature-grid">
+      <div><span className="eyebrow">STRENGTHSCOPE</span><h2>A clearer understanding of how people contribute.</h2></div>
+      <div className="feature-copy"><p>Strengthscope assessments can support coaching and team development by helping people understand what energises them and how their strengths show up at work.</p><p>Camila uses the insights to guide development conversations and practical changes in how individuals lead and teams collaborate.</p><Link className="text-link" to="/book">Ask about strengths-based development <ArrowRight size={17} /></Link></div>
+    </div></section>
+    <section id="experience" className="testimonial"><div className="container testimonial-grid">
+      <div><span className="eyebrow">RELEVANT EXPERIENCE</span><h2>Substantial work behind the advice.</h2></div>
+      <div className="experience-list"><div><h3>Professional development</h3><p>Longstanding programme design and delivery with GMAC, supporting the development of business-school professionals internationally.</p></div><div><h3>Organisational effectiveness</h3><p>Engagements combining organisational design, leadership development, and cross-functional collaboration.</p></div><div><h3>Commercial contribution</h3><p>Experience connecting positioning, team capability, and business development with institutional growth objectives.</p></div><Link className="text-link" to="/book">Discuss experience relevant to your organisation <ArrowRight size={17} /></Link></div>
+    </div></section>
+    <section className="final-cta"><div className="container final-inner"><div><span className="eyebrow">LET'S START A CONVERSATION</span><h2>What needs to move forward?</h2><p>Tell Camila what you are trying to achieve and where progress is getting stuck. Start with a conversation about the support that would be useful.</p></div><div className="final-actions"><Link className="button button-primary" to="/book">Book a conversation <ArrowRight size={17} /></Link></div><span className="cta-triangle" /></div></section>
+  </main>;
 }
