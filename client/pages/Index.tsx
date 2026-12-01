@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const logos = ["GMAC", "MBA Roundtable", "Cambridge Judge", "ESADE", "Simmons College", "Berklee"];
+const logos = ["Syzygy Consulting Inc.", "Imperial College Business School", "Diproinduca Barbados", "TCU Neeley School of Business"];
 
 const pillars = [
   { title: "Get to the real issue", text: "Look beyond the immediate symptoms. Identify the decisions, working relationships, or organisational practices holding progress back." },
@@ -61,8 +61,8 @@ function PersonIntro() {
     <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" loading="lazy" /></div>
     <div className="person-copy"><span className="eyebrow">YOUR ADVISOR &amp; THOUGHT PARTNER</span><h2>An outside perspective. A committed working relationship.</h2>
       <p className="person-lead">Camila combines strategic and commercial experience with a practical understanding of how people develop and organisations work.</p>
-      <p>Her career spans consulting, leadership roles at ESADE Business School, and longstanding work designing and delivering professional development with GMAC.</p>
-      <p>Today, she works with senior leaders and teams to clarify priorities, strengthen leadership, and improve organisational effectiveness.</p>
+      <p>Her career spans multiple sectors including consulting, industrial products, education, real estate and financial services.</p>
+      <p>Camila works with senior leaders and teams to clarify priorities, strengthen leadership and accountability, and improve bottom-line effectiveness.</p>
       <p>Her approach is direct and collaborative: ask challenging questions, examine assumptions, and agree on action that moves the work forward.</p>
       <Link className="text-link" to="/about">More about Camila <ArrowRight size={17} /></Link>
     </div>
@@ -83,14 +83,14 @@ export default function Index() {
   return <main>
     <section className="hero"><div className="container hero-grid"><div className="hero-copy">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> STRATEGIC ADVISORY &amp; LEADERSHIP DEVELOPMENT</span>
-      <h1>Build the leadership <em>your strategy needs.</em></h1>
-      <p>When decisions stall, teams lose focus, or too much depends on a few people, progress slows. Camila de Wit helps leaders address these obstacles and build the capability to move forward.</p>
+      <h1>Better strategy. Stronger leaders. Lasting impact.</h1>
+      <p>Camila de Wit partners with organisations and their leaders to navigate complexity, make better decisions, and turn ambition into results. Through strategic advisory, leadership development, and team effectiveness, she helps build the clarity, alignment, and capabilities needed to move organisations forward.</p>
       <div className="hero-actions"><Link className="button button-primary" to="/book">Discuss your priorities <ArrowRight size={17} /></Link><Link className="hero-link" to="/#services">Explore our services <ArrowRight size={16} /></Link></div>
     </div><TriangleArt /></div></section>
     <TwoDoors />
     <ProofStrip />
     <section className="pillars-section"><div className="container">
-      <SectionHeading eyebrow="THE APPROACH" title="Understand the problem. Make the work count." text="Every engagement starts with what the leader or organisation needs to accomplish—and what is getting in the way." />
+      <SectionHeading eyebrow="THE APPROACH" title="Identify the roadblocks. Find the solutions." text="Every engagement starts with the right questions: what does the leader or organisation need to accomplish? What is getting in the way?" />
       <div className="pillar-grid">{pillars.map((pillar, index) => <article className="pillar" key={pillar.title}><div className={`pillar-symbol symbol-${index}`} /><span className="eyebrow">0{index + 1}</span><h3>{pillar.title}</h3><p>{pillar.text}</p></article>)}</div>
     </div></section>
     <PersonIntro />
@@ -101,7 +101,7 @@ export default function Index() {
     </div></section>
     <section className="strengths-section"><div className="container feature-grid">
       <div><span className="eyebrow">STRENGTHSCOPE</span><h2>A clearer understanding of how people contribute.</h2></div>
-      <div className="feature-copy"><p>Strengthscope assessments can support coaching and team development by helping people understand what energises them and how their strengths show up at work.</p><p>Camila uses the insights to guide development conversations and practical changes in how individuals lead and teams collaborate.</p><Link className="text-link" to="/book">Ask about strengths-based development <ArrowRight size={17} /></Link></div>
+      <div className="feature-copy"><p>Strengthscope® supports team development by helping leaders understand what energises them and how their strengths show up at work.</p><p>Strengthscope offers a common language to guide practical change in how individuals lead and teams collaborate.</p><Link className="text-link" to="/book">Ask about strengths-based development <ArrowRight size={17} /></Link></div>
     </div></section>
     <section id="experience" className="testimonial"><div className="container testimonial-grid">
       <div><span className="eyebrow">RELEVANT EXPERIENCE</span><h2>Substantial work behind the advice.</h2></div>
