@@ -16,6 +16,7 @@ const nav = [
 function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [enquiryVisible, setEnquiryVisible] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -31,7 +32,18 @@ function SiteHeader() {
     else window.scrollTo(0, 0);
   }, [location.pathname, location.search, location.hash, location.key]);
 
-  return <><header className={`site-header${scrolled ? " is-scrolled" : ""}`}><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home"><span className={`wordmark-full${scrolled ? "" : " is-visible"}`}>de Wit<span>&amp;</span></span><span className={`wordmark-compact${scrolled ? " is-visible" : ""}`} aria-hidden="true"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F269d6836695b46eba03ff54f783d82aa?format=webp&amp;width=800&amp;height=1200" alt="" /><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2Fd95393e46b8b4db1849d1e53d268b141?format=webp&amp;width=800&amp;height=1200" alt="" /></span></Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/#enquiry">Discuss your priorities <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/#enquiry">Discuss your priorities<ArrowRight size={18} /></Link></nav>}</header><div className="mobile-book"><Link to="/#enquiry">Discuss your priorities <ArrowRight size={17} /></Link></div></>;
+  useEffect(() => {
+    const enquiry = document.getElementById("enquiry");
+    if (!enquiry) {
+      setEnquiryVisible(false);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setEnquiryVisible(entry.isIntersecting));
+    observer.observe(enquiry);
+    return () => observer.disconnect();
+  }, [location.pathname, location.key]);
+
+  return <><header className={`site-header${scrolled ? " is-scrolled" : ""}`}><div className="header-inner"><Link className="wordmark" to="/" aria-label="de Wit& home"><span className={`wordmark-full${scrolled ? "" : " is-visible"}`}>de Wit<span>&amp;</span></span><span className={`wordmark-compact${scrolled ? " is-visible" : ""}`} aria-hidden="true"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F269d6836695b46eba03ff54f783d82aa?format=webp&amp;width=800&amp;height=1200" alt="" /><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2Fd95393e46b8b4db1849d1e53d268b141?format=webp&amp;width=800&amp;height=1200" alt="" /></span></Link><nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav><Link className="header-cta" to="/#enquiry">Discuss your priorities <ArrowRight size={16} /></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button></div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <Link key={item.href} to={item.href}>{item.label}<ArrowRight size={18} /></Link>)}<Link to="/#enquiry">Discuss your priorities<ArrowRight size={18} /></Link></nav>}</header><div className={`mobile-book${enquiryVisible ? " is-hidden" : ""}`}><Link to="/#enquiry">Discuss your priorities <ArrowRight size={17} /></Link></div></>;
 }
 
 function SiteFooter() {

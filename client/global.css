@@ -105,3 +105,4 @@
 .footer-grid a{overflow-wrap:anywhere}
 @media(min-width:768px) and (max-width:1020px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:block;margin-left:auto;padding:8px 0 8px 12px;border:0;background:none;color:var(--navy)}.mobile-nav{display:flex;position:absolute;top:104px;left:0;right:0;background:var(--cream);padding:15px 40px 25px;flex-direction:column;border-bottom:1px solid var(--navy)}.site-header.is-scrolled .mobile-nav{top:72px}.mobile-nav a{padding:14px 0;border-bottom:1px solid rgba(31,58,95,.15);display:flex;justify-content:space-between;font-size:15px}}
 @media(max-width:767px){.mobile-nav{top:104px}.doors-intro h2{width:auto;margin-top:20px;font-size:24px}.proof-stats{grid-template-columns:1fr;gap:24px}.proof-stats p{font-size:13px}.program-grid{grid-template-rows:auto}.feature-section,.strengths-section{padding:70px 0}.feature-grid{grid-template-columns:1fr;gap:30px}.feature-grid h2{font-size:36px}}
+.mobile-book.is-hidden{display:none}
