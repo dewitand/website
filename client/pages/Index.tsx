@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const logos = ["Syzygy Consulting Inc.", "Imperial College Business School", "Diproinduca Barbados", "TCU Neeley School of Business"];
+const logos = ["Syzygy Consulting Inc.", "Imperial Business School", "Diproinduca Barbados", "TCU Neeley School of Business"];
 
 const pillars = [
   { title: "Get to the real issue", text: "Look beyond the immediate symptoms. Identify the decisions, working relationships, or organisational practices holding progress back." },
@@ -52,7 +52,7 @@ function ProofStrip() {
         <div><h3>International perspective</h3><p>Working across different cultures and organisational settings.</p></div>
       </div>
     </div>
-    <div className="logo-row"><span>Selected professional experience</span><div>{logos.map(logo => <span key={logo}>{logo}</span>)}</div></div>
+    <div id="selected-experience" className="logo-row"><span>Selected professional experience</span><div className="logo-items">{logos.map(logo => <div className="logo-item" key={logo}><span>{logo}</span></div>)}</div></div>
   </div></section>;
 }
 

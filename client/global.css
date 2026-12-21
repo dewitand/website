@@ -41,9 +41,11 @@
 .proof-stats p{font-size:13px;line-height:1.7;color:var(--navy)}
 .logo-row{border-color:rgba(31,58,95,.25)}
 .logo-row>span{color:var(--navy)}
-.logo-row>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.logo-row>div span{white-space:normal}
-@media(max-width:767px){.logo-row>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logo-row>.logo-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:20px;flex:1;margin-top:20px}
+.logo-item{min-width:0;min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center}
+.logo-item img{display:block;width:min(100%,220px);height:68px;object-fit:contain}
+.logo-row .logo-item span{color:#000;font-family:'Work Sans',sans-serif;font-size:14px;font-weight:500;line-height:1.4;white-space:normal}
+@media(max-width:767px){.logo-row>.logo-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}.logo-item{min-height:64px}.logo-item img{height:58px}}
 .pillar .eyebrow{display:block;margin-top:20px}
 .program-grid{grid-template-rows:repeat(2,minmax(330px,auto))}
 .program-card h3,.program-card p{max-width:none}
