@@ -14,8 +14,9 @@ function ContentPage({ eyebrow, title, children, action, to }: { eyebrow: string
 export function AboutPage() {
   return <main className="content-page about-page"><div className="container about-page-grid">
     <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" /></div>
-    <div className="about-page-copy"><span className="eyebrow">ABOUT CAMILA</span><h1>A strategic adviser and thought partner</h1>
-      <div className="content-page-copy"><p>Camila de Wit works with senior leaders and teams to clarify priorities, strengthen leadership and accountability, and improve how their organisations work. Her career spans consulting, industrial products, education, real estate and financial services.</p>
+    <div className="about-page-copy"><span className="eyebrow">ABOUT CAMILA</span><h1>About Camila de Wit</h1>
+      <div className="content-page-copy"><p>Camila works with senior leaders and teams to clarify priorities, define responsibilities and strengthen accountability.</p>
+      <p>Her career spans consulting, industrial products, education, real estate and financial services.</p>
       <p>Her approach is direct and collaborative. She asks what leaders need to accomplish, identifies what is getting in the way, and helps them agree on practical steps they can take.</p>
       <p className="about-editorial-note">Approved career details and specific examples of her work would add substance here once confirmed.</p></div>
       <Link className="button button-primary" to="/contact">Discuss your priorities <ArrowRight size={17} /></Link>
@@ -69,10 +70,19 @@ export function ServicesPage() {
       <section className="services-page-section service-card-leadership-lab leadership-lab-section">
         <span className="eyebrow">LEADERSHIP LAB</span>
         <h2>A new programme in development.</h2>
-        <p>The Leadership Lab is being shaped for managers ready to broaden their perspective, exercise judgment, and lead beyond their immediate responsibilities. Participants will bring a real workplace challenge and develop a practical action plan.</p>
+        <p>Camila is developing the first Leadership Lab for managers taking on broader responsibilities. The programme is designed around a real workplace challenge.</p>
         <Link className="button button-primary" to="/contact?support=Leadership%20Lab">Enquire about the Leadership Lab <ArrowRight size={17} /></Link>
       </section>
     </div>
+    <section className="approach-section">
+      <h2>Identify what’s holding up progress.</h2>
+      <p className="approach-intro">Camila starts by asking what you need to accomplish and what is getting in the way.</p>
+      <div className="approach-steps">
+        <article className="approach-step"><div className="approach-step-heading"><span className="approach-triangle triangle-one" aria-hidden="true" /><span className="approach-step-number">01</span></div><h3>Get to the real issue</h3><p>Look beyond the immediate symptoms. Identify the decisions, working relationships, or organisational practices holding progress back.</p></article>
+        <article className="approach-step"><div className="approach-step-heading"><span className="approach-triangle triangle-two" aria-hidden="true" /><span className="approach-step-number">02</span></div><h3>Connect people with priorities</h3><p>Help leaders and teams understand what matters, where they contribute, and what they need from one another.</p></article>
+        <article className="approach-step"><div className="approach-step-heading"><span className="approach-triangle triangle-three" aria-hidden="true" /><span className="approach-step-number">03</span></div><h3>Put insight to work</h3><p>Translate the discussion into specific commitments. Review progress, address obstacles, and adjust as circumstances change.</p></article>
+      </div>
+    </section>
   </div></main>;
 }
 

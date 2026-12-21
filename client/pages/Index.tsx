@@ -47,7 +47,9 @@ function ServiceOverview() {
 
 function SelectedExperience() {
   return <section className="proof selected-experience"><div className="container">
+    <div className="selected-engagement-copy"><h2>Selected engagements</h2><p>Camila has worked with leaders and teams across North America, Europe and the Caribbean.</p></div>
     <div id="selected-experience" className="logo-row"><span>Selected professional experience</span><div className="logo-items">{logos.map(logo => <div className="logo-item" key={logo}><span>{logo}</span></div>)}</div></div>
+    <p className="selected-engagement-example">At Imperial Business School, Camila supported the redesign of marketing, sales and recruitment functions. The work also included executive coaching and leadership workshops.</p>
   </div></section>;
 }
 
@@ -93,8 +95,8 @@ export function EnquiryForm() {
   }
 
   return <section id="enquiry" className="final-cta enquiry-section"><div className="container"><div className="enquiry-panel">
-    <div className="enquiry-heading"><h2>What would you like to work on?</h2><p>Tell Camila a little about what you’re working on and where you’d like support. She’ll follow up by email.</p></div>
-    {status === "success" ? <p className="enquiry-success" role="status">Thank you. Camila has received your enquiry and will follow up by email.</p> : <form name="lead-enquiry" method="post" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submitEnquiry} aria-busy={status === "submitting"}>
+    <div className="enquiry-heading"><h2>What would you like help with?</h2><p>Tell me what you’re working on and where you’d like support. I’ll reply by email.</p></div>
+    {status === "success" ? <p className="enquiry-success" role="status">Thanks for getting in touch. I’ll reply by email.</p> : <form name="lead-enquiry" method="post" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submitEnquiry} aria-busy={status === "submitting"}>
       <input type="hidden" name="form-name" value="lead-enquiry" />
       <div className="enquiry-fields">
         <label><span className="field-label">Name</span><input name="name" type="text" autoComplete="name" required /></label>
@@ -119,8 +121,8 @@ export default function Index() {
   return <main>
     <section className="hero"><div className="container hero-grid"><div className="hero-copy">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> STRATEGIC ADVISORY &amp; LEADERSHIP DEVELOPMENT</span>
-      <h1>Better strategy. Stronger leaders. Lasting impact.</h1>
-      <p>Camila de Wit partners with organisations and their leaders to navigate complexity, make better decisions, and turn ambition into results. Through strategic advisory, leadership development, and team effectiveness, she helps build the clarity, alignment, and capabilities needed to move organisations forward.</p>
+      <h1>Make better decisions about how your organisation works.</h1>
+      <p>Camila de Wit provides strategic advisory, executive coaching and team development. She works with leaders to set priorities, strengthen accountability and improve how teams work together.</p>
       <div className="hero-actions"><Link className="button button-primary" to="/contact">Discuss your priorities <ArrowRight size={17} /></Link><Link className="hero-link" to="/services">Explore our services <ArrowRight size={16} /></Link></div>
     </div><TriangleArt /></div></section>
     <ServiceOverview />
