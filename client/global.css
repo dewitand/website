@@ -79,7 +79,23 @@
 .enquiry-panel form>.button{margin-top:24px}
 .enquiry-privacy{margin-top:22px;font-size:12px;color:rgba(27,55,98,.8)}
 .enquiry-privacy a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:767px){.enquiry-panel{margin-top:48px;padding:28px 20px}.enquiry-heading h3{font-size:29px}.enquiry-fields{grid-template-columns:1fr;gap:18px}.enquiry-field-wide{grid-column:auto}.enquiry-panel form>.button{width:100%;justify-content:center}}
+.final-cta.enquiry-section{background:#1b3762;padding:88px 0;overflow:hidden}
+.enquiry-section .enquiry-panel{max-width:1000px;margin:0 auto;padding:56px;background:#fff;border:0;color:#1f2937}
+.enquiry-section .enquiry-heading{max-width:760px;margin-bottom:32px}
+.enquiry-section .enquiry-heading h2{color:#1b3762;font-size:40px}
+.enquiry-section .enquiry-heading p{color:#1f2937;font-size:16px;line-height:1.7}
+.enquiry-section .enquiry-fields label{gap:9px;color:#1b3762;font-size:16px}
+.enquiry-section .enquiry-fields .field-label{display:block;font-weight:600}
+.enquiry-section .enquiry-fields .optional-label{margin-left:4px;color:#1f2937;font-weight:400}
+.enquiry-section .enquiry-fields input,.enquiry-section .enquiry-fields select,.enquiry-section .enquiry-fields textarea{border:1px solid #64748b;color:#1f2937;font-size:16px}
+.enquiry-section .enquiry-fields input:focus-visible,.enquiry-section .enquiry-fields select:focus-visible,.enquiry-section .enquiry-fields textarea:focus-visible{outline:3px solid #1b3762;outline-offset:2px}
+.enquiry-section .enquiry-panel form>.button{width:auto;min-width:220px;background:#1b3762;color:#fff;border-color:#1b3762;font-size:16px}
+.enquiry-section .enquiry-panel form>.button:hover{background:#142a4b}
+.enquiry-section .enquiry-privacy{color:#334155;font-size:16px}
+.enquiry-section .enquiry-error{font-size:16px}
+.enquiry-section .enquiry-privacy a{color:#1b3762}
+.enquiry-section .enquiry-success{color:#1f2937}
+@media(max-width:767px){.final-cta.enquiry-section{padding:56px 0}.enquiry-section .enquiry-panel{padding:28px 20px}.enquiry-section .enquiry-heading h2{font-size:30px}.enquiry-fields{grid-template-columns:1fr;gap:18px}.enquiry-field-wide{grid-column:auto}.enquiry-section .enquiry-panel form>.button{width:100%;justify-content:center}}
 .footer-grid a{overflow-wrap:anywhere}
 @media(min-width:768px) and (max-width:1020px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:block;margin-left:auto;padding:8px 0 8px 12px;border:0;background:none;color:var(--navy)}.mobile-nav{display:flex;position:absolute;top:104px;left:0;right:0;background:var(--cream);padding:15px 40px 25px;flex-direction:column;border-bottom:1px solid var(--navy)}.site-header.is-scrolled .mobile-nav{top:72px}.mobile-nav a{padding:14px 0;border-bottom:1px solid rgba(31,58,95,.15);display:flex;justify-content:space-between;font-size:15px}}
 @media(max-width:767px){.mobile-nav{top:104px}.doors-intro h2{width:auto;margin-top:20px;font-size:24px}.proof-stats{grid-template-columns:1fr;gap:24px}.proof-stats p{font-size:13px}.program-grid{grid-template-rows:auto}.feature-section,.strengths-section{padding:70px 0}.feature-grid{grid-template-columns:1fr;gap:30px}.feature-grid h2{font-size:36px}}
