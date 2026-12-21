@@ -14,7 +14,7 @@ const services = [
   { category: "Strategic advisory", title: "A thought partner for decisions that matter.", text: "Work through strategic choices, organisational obstacles, and commercial priorities with an experienced advisor who connects the discussion to practical action.", action: "Discuss an advisory engagement", link: "/?support=Strategic%20advisory#enquiry", large: true },
   { category: "Executive coaching", title: "Lead effectively as your responsibilities grow.", text: "Strengthen judgment, delegation, and accountability while working through the challenges of your role.", action: "Explore coaching", link: "/leaders", id: "executive-coaching" },
   { category: "Team development", title: "Improve how your team works together.", text: "Combine individual reflection, strengths-based development, and facilitated sessions to address real team challenges.", action: "Explore team development", link: "/programs/team-development" },
-  { category: "Leadership Lab", title: "Develop managers ready for greater responsibility.", text: "A practical programme focused on ownership, sound decisions, and leading others—with application to a real workplace challenge.", action: "Register your organisation’s interest", link: "/?support=Leadership%20Lab#enquiry" },
+  { category: "Leadership Lab", title: "Develop managers ready for greater responsibility.", text: "A practical programme focused on ownership, sound decisions, and leading others—with application to a real workplace challenge.", action: "Enquire about the Leadership Lab", link: "/?support=Leadership%20Lab#enquiry" },
 ];
 
 function TriangleArt() {

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Index from "./pages/Index";
+import { AboutPage, ExecutiveCoachingPage, PrivacyPendingPage, TeamDevelopmentPage } from "./pages/DetailPages";
+import NotFound from "./pages/NotFound";
 
 const nav = [
   { label: "Services", href: "/#services" },
@@ -36,14 +38,8 @@ function SiteFooter() {
   return <footer className="footer"><div className="container footer-grid"><div><Link className="footer-logo" to="/">de Wit<span>&amp;</span></Link><p>Strategic advisory, executive coaching, and leadership development.</p></div><div><span className="footer-label">EXPLORE</span>{nav.map(item => <Link key={item.href} to={item.href}>{item.label}</Link>)}<Link to="/#enquiry">Contact</Link></div><div><span className="footer-label">GET IN TOUCH</span><a href="mailto:camila@dewitand.com">camila@dewitand.com</a><span>Based in Barbados. Working internationally.</span></div><div aria-hidden="true" /></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} de Wit&amp;. All rights reserved.</span><Link to="/privacy">Privacy</Link></div></footer>;
 }
 
-function Placeholder() {
-  const location = useLocation();
-  const name = location.pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " ") || "This page";
-  return <main className="placeholder container"><span className="eyebrow">de Wit&amp; / COMING NEXT</span><h1>{name}</h1><p>This page is being prepared. In the meantime, explore the homepage and continue the conversation.</p><Link className="button button-primary" to="/">Back to home <ArrowRight size={17} /></Link></main>;
-}
-
 function App() {
-  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><SiteHeader /><Routes><Route path="/" element={<Index />} /><Route path="/book" element={<Navigate to="/#enquiry" replace />} /><Route path="*" element={<Placeholder />} /></Routes><SiteFooter /></BrowserRouter>;
+  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><SiteHeader /><Routes><Route path="/" element={<Index />} /><Route path="/about" element={<AboutPage />} /><Route path="/leaders" element={<ExecutiveCoachingPage />} /><Route path="/programs/team-development" element={<TeamDevelopmentPage />} /><Route path="/privacy" element={<PrivacyPendingPage />} /><Route path="/book" element={<Navigate to="/#enquiry" replace />} /><Route path="/contact" element={<Navigate to="/#enquiry" replace />} /><Route path="*" element={<NotFound />} /></Routes><SiteFooter /></BrowserRouter>;
 }
 
 export default App;
