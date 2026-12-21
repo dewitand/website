@@ -12,14 +12,19 @@ function ContentPage({ eyebrow, title, children, action, to }: { eyebrow: string
 }
 
 export function AboutPage() {
-  return <ContentPage eyebrow="ABOUT CAMILA" title="A strategic adviser and thought partner" action="Discuss your priorities" to="/#enquiry">
-    <p>Camila de Wit works with senior leaders and teams to clarify priorities, strengthen leadership and accountability, and improve how their organisations work. Her career spans consulting, industrial products, education, real estate and financial services.</p>
-    <p>Her approach is direct and collaborative. She asks what leaders need to accomplish, identifies what is getting in the way, and helps them agree on practical steps they can take.</p>
-  </ContentPage>;
+  return <main className="content-page about-page"><div className="container about-page-grid">
+    <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" /></div>
+    <div className="about-page-copy"><span className="eyebrow">ABOUT CAMILA</span><h1>A strategic adviser and thought partner</h1>
+      <div className="content-page-copy"><p>Camila de Wit works with senior leaders and teams to clarify priorities, strengthen leadership and accountability, and improve how their organisations work. Her career spans consulting, industrial products, education, real estate and financial services.</p>
+      <p>Her approach is direct and collaborative. She asks what leaders need to accomplish, identifies what is getting in the way, and helps them agree on practical steps they can take.</p>
+      <p className="about-editorial-note">Approved career details and specific examples of her work would add substance here once confirmed.</p></div>
+      <Link className="button button-primary" to="/contact">Discuss your priorities <ArrowRight size={17} /></Link>
+    </div>
+  </div></main>;
 }
 
 export function ExecutiveCoachingPage() {
-  return <ContentPage eyebrow="EXECUTIVE COACHING" title="Executive coaching for leaders taking on more responsibility" action="Enquire about executive coaching" to="/?support=Executive%20coaching#enquiry">
+  return <ContentPage eyebrow="EXECUTIVE COACHING" title="Executive coaching for leaders taking on more responsibility" action="Enquire about executive coaching" to="/contact?support=Executive%20coaching">
     <p>Camila works with individual leaders facing greater responsibility, difficult decisions, or competing demands. Coaching gives leaders space to think through a real challenge and decide how to act.</p>
     <p>The work can focus on strengthening judgement, delegating more effectively, clarifying priorities, and building accountability.</p>
     <p>The first conversation is a chance to discuss your situation and decide whether coaching would be useful.</p>
@@ -27,11 +32,48 @@ export function ExecutiveCoachingPage() {
 }
 
 export function TeamDevelopmentPage() {
-  return <ContentPage eyebrow="TEAM DEVELOPMENT" title="Help your team work more effectively together" action="Enquire about team development" to="/?support=Team%20development#enquiry">
+  return <ContentPage eyebrow="TEAM DEVELOPMENT" title="Help your team work more effectively together" action="Enquire about team development" to="/contact?support=Team%20development">
     <p>Camila helps teams clarify how they work, surface what is getting in the way, and agree on changes they can put into practice. Depending on the engagement, the work can combine individual reflection, strengths-based development, and facilitated team conversations.</p>
     <p>Strengthscope® can help people understand what energises them and develop a shared language for how they contribute.</p>
     <p>The first conversation is a chance to identify your team’s priorities and decide what support fits.</p>
   </ContentPage>;
+}
+
+export function ServicesPage() {
+  return <main className="content-page services-page"><div className="container content-page-inner">
+    <span className="eyebrow">SERVICES</span>
+    <h1>Practical support for leaders and organisations</h1>
+    <div className="services-page-sections">
+      <section className="services-page-section" id="strategic-advisory">
+        <span className="eyebrow">STRATEGIC ADVISORY</span>
+        <h2>A thought partner for decisions that matter.</h2>
+        <p>Work through strategic choices, organisational obstacles, and commercial priorities with an experienced advisor who connects the discussion to practical action.</p>
+        <Link className="button button-primary" to="/contact?support=Strategic%20advisory">Discuss strategic advisory <ArrowRight size={17} /></Link>
+      </section>
+      <section className="services-page-section">
+        <span className="eyebrow">EXECUTIVE COACHING</span>
+        <h2>Lead effectively as your responsibilities grow.</h2>
+        <p>Strengthen judgment, delegation, and accountability while working through the challenges of your role.</p>
+        <Link className="text-link" to="/leaders">Explore executive coaching <ArrowRight size={17} /></Link>
+      </section>
+      <section className="services-page-section">
+        <span className="eyebrow">TEAM DEVELOPMENT</span>
+        <h2>Improve how your team works together.</h2>
+        <p>Combine individual reflection, strengths-based development, and facilitated sessions to address real team challenges.</p>
+        <div className="services-page-subsection">
+          <h3>Strengthscope®</h3>
+          <p>Strengthscope® supports team development by helping leaders understand what energises them and how their strengths show up at work. It offers a common language to guide practical change in how individuals lead and teams collaborate.</p>
+        </div>
+        <Link className="text-link" to="/programs/team-development">Explore team development <ArrowRight size={17} /></Link>
+      </section>
+      <section className="services-page-section leadership-lab-section">
+        <span className="eyebrow">LEADERSHIP LAB</span>
+        <h2>A new programme in development.</h2>
+        <p>The Leadership Lab is being shaped for managers ready to broaden their perspective, exercise judgment, and lead beyond their immediate responsibilities. Participants will bring a real workplace challenge and develop a practical action plan.</p>
+        <Link className="button button-primary" to="/contact?support=Leadership%20Lab">Enquire about the Leadership Lab <ArrowRight size={17} /></Link>
+      </section>
+    </div>
+  </div></main>;
 }
 
 export function PrivacyPendingPage() {
