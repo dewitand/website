@@ -18,7 +18,7 @@ export function AboutPage() {
       <div className="content-page-copy"><p>Camila works with senior leaders and teams to clarify priorities, define responsibilities and strengthen accountability.</p>
       <p>Her career spans consulting, industrial products, education, real estate and financial services.</p>
       <p>Her approach is direct and collaborative. She asks what leaders need to accomplish, identifies what is getting in the way, and helps them agree on practical steps they can take.</p>
-      <p className="about-editorial-note">Approved career details and specific examples of her work would add substance here once confirmed.</p></div>
+      </div>
       <Link className="button button-primary" to="/contact">Discuss your priorities <ArrowRight size={17} /></Link>
     </div>
   </div></main>;
@@ -75,8 +75,7 @@ export function ServicesPage() {
       </section>
     </div>
     <section className="approach-section">
-      <h2>Identify what’s holding up progress.</h2>
-      <p className="approach-intro">Camila starts by asking what you need to accomplish and what is getting in the way.</p>
+      <div className="approach-intro-layout"><div className="approach-intro-copy"><h2>Identify what’s holding up progress.</h2><p className="approach-intro">Camila starts by asking what you need to accomplish and what is getting in the way.</p></div><img className="approach-photo" src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2Fb4ee4a6bc3ee4cf7b752a02a598bf2ec?format=webp&amp;width=1200" alt="Camila and workshop participants in conversation around a table" loading="lazy" /></div>
       <div className="approach-steps">
         <article className="approach-step"><div className="approach-step-heading"><span className="approach-triangle triangle-one" aria-hidden="true" /><span className="approach-step-number">01</span></div><h3>Get to the real issue</h3><p>Look beyond the immediate symptoms. Identify the decisions, working relationships, or organisational practices holding progress back.</p></article>
         <article className="approach-step"><div className="approach-step-heading"><span className="approach-triangle triangle-two" aria-hidden="true" /><span className="approach-step-number">02</span></div><h3>Connect people with priorities</h3><p>Help leaders and teams understand what matters, where they contribute, and what they need from one another.</p></article>

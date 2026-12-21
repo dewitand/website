@@ -55,7 +55,7 @@ function SelectedExperience() {
 
 function PersonIntro() {
   return <section id="camila" className="person-section"><div className="container person-grid">
-    <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F44f82b3e2c6b4bceae49684b75e0e047?format=webp&amp;width=800&amp;height=1200" alt="Camila de Wit Giesemann" loading="lazy" /></div>
+    <div className="portrait-placeholder"><img src="https://cdn.builder.io/api/v1/image/assets%2Fe61f9e886aad4e3885456c44b5c3cc17%2F6212e757aed3411e9593cbe5cad3b252?format=webp&amp;width=1200" alt="Camila leading a workshop by the windows" loading="lazy" /></div>
     <div className="person-copy"><span className="eyebrow">YOUR ADVISOR &amp; THOUGHT PARTNER</span><h2>An outside perspective. A committed working relationship.</h2>
       <p className="person-lead">Camila combines strategic and commercial experience with a practical understanding of how people develop and organisations work.</p>
       <p>She works with senior leaders and teams to clarify priorities, strengthen accountability, and move important work forward.</p>
