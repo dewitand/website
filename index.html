@@ -11,6 +11,15 @@
   </head>
 
   <body>
+    <form name="lead-enquiry" method="post" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="lead-enquiry" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="organisation" />
+      <select name="support"><option value=""></option><option>Strategic advisory</option><option>Executive coaching</option><option>Team development</option><option>Leadership Lab</option><option>I’m exploring options</option></select>
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
 
     <script type="module" src="/client/main.tsx"></script>

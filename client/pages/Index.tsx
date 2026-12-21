@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
 const logos = ["Syzygy Consulting Inc.", "Imperial Business School", "Diproinduca Barbados", "TCU Neeley School of Business"];
@@ -79,13 +80,55 @@ function Services() {
   </div></section>;
 }
 
+function EnquiryForm() {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("submitting");
+    const form = event.currentTarget;
+    const payload = new URLSearchParams();
+    new FormData(form).forEach((value, key) => payload.append(key, String(value)));
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload.toString(),
+      });
+      if (!response.ok) throw new Error("Enquiry submission failed");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return <div id="enquiry" className="enquiry-panel">
+    <div className="enquiry-heading"><h3>What would you like to work on?</h3><p>Tell Camila a little about what you’re working on and where you’d like support. She’ll follow up by email.</p></div>
+    {status === "success" ? <p className="enquiry-success" role="status">Thank you. Camila has received your enquiry and will follow up by email.</p> : <form name="lead-enquiry" method="post" action="/" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submitEnquiry} aria-busy={status === "submitting"}>
+      <input type="hidden" name="form-name" value="lead-enquiry" />
+      <div className="enquiry-fields">
+        <label>Name<input name="name" type="text" autoComplete="name" required /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+        <label>Organisation <span>(optional)</span><input name="organisation" type="text" autoComplete="organization" /></label>
+        <label>What kind of support are you looking for? <span>(optional)</span><select name="support" defaultValue=""><option value="">Select an option</option><option>Strategic advisory</option><option>Executive coaching</option><option>Team development</option><option>Leadership Lab</option><option>I’m exploring options</option></select></label>
+        <label className="enquiry-field-wide">What would you like to achieve, and what’s getting in the way?<textarea name="message" rows={4} required /></label>
+      </div>
+      <div className="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></div>
+      {status === "error" && <p className="enquiry-error" role="alert">We couldn’t send your enquiry. Please try again.</p>}
+      <button className="button button-primary" type="submit" disabled={status === "submitting"}>Send enquiry <ArrowRight size={17} /></button>
+    </form>}
+    <p className="enquiry-privacy">Your information will be handled in line with our <Link to="/privacy">privacy notice</Link>.</p>
+  </div>;
+}
+
 export default function Index() {
   return <main>
     <section className="hero"><div className="container hero-grid"><div className="hero-copy">
       <span className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> STRATEGIC ADVISORY &amp; LEADERSHIP DEVELOPMENT</span>
       <h1>Better strategy. Stronger leaders. Lasting impact.</h1>
       <p>Camila de Wit partners with organisations and their leaders to navigate complexity, make better decisions, and turn ambition into results. Through strategic advisory, leadership development, and team effectiveness, she helps build the clarity, alignment, and capabilities needed to move organisations forward.</p>
-      <div className="hero-actions"><Link className="button button-primary" to="/book">Discuss your priorities <ArrowRight size={17} /></Link><Link className="hero-link" to="/#services">Explore our services <ArrowRight size={16} /></Link></div>
+      <div className="hero-actions"><Link className="button button-primary" to="/#enquiry">Discuss your priorities <ArrowRight size={17} /></Link><Link className="hero-link" to="/#services">Explore our services <ArrowRight size={16} /></Link></div>
     </div><TriangleArt /></div></section>
     <TwoDoors />
     <ProofStrip />
@@ -107,6 +150,6 @@ export default function Index() {
       <div><span className="eyebrow">RELEVANT EXPERIENCE</span><h2>Substantial work behind the advice.</h2></div>
       <div className="experience-list"><div><h3>Professional development</h3><p>Longstanding programme design and delivery with GMAC, supporting the development of business-school professionals internationally.</p></div><div><h3>Organisational effectiveness</h3><p>Engagements combining organisational design, leadership development, and cross-functional collaboration.</p></div><div><h3>Commercial contribution</h3><p>Experience connecting positioning, team capability, and business development with institutional growth objectives.</p></div><Link className="text-link" to="/book">Discuss experience relevant to your organisation <ArrowRight size={17} /></Link></div>
     </div></section>
-    <section className="final-cta"><div className="container final-inner"><div><span className="eyebrow">LET'S START A CONVERSATION</span><h2>What needs to move forward?</h2><p>Tell Camila what you are trying to achieve and where progress is getting stuck. Start with a conversation about the support that would be useful.</p></div><div className="final-actions"><Link className="button button-primary" to="/book">Book a conversation <ArrowRight size={17} /></Link></div><span className="cta-triangle" /></div></section>
+    <section className="final-cta"><div className="container"><div className="final-inner"><div><span className="eyebrow">LET'S START A CONVERSATION</span><h2>What needs to move forward?</h2><p>Tell Camila what you are trying to achieve and where progress is getting stuck. Start with a conversation about the support that would be useful.</p></div><div className="final-actions"><Link className="button button-primary" to="/#enquiry">Discuss your priorities <ArrowRight size={17} /></Link></div><span className="cta-triangle" /></div><EnquiryForm /></div></section>
   </main>;
 }
