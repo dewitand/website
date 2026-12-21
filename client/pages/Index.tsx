@@ -23,12 +23,24 @@ function ServiceOverview() {
     { title: "Executive Coaching", text: "Strengthen judgment, delegation, and accountability as your responsibilities grow.", action: "Explore coaching", to: "/leaders" },
     { title: "Team Development", text: "Help teams clarify how they work, address real challenges, and put improvements into practice.", action: "Explore team development", to: "/programs/team-development" },
   ];
+  const advisory = services[0];
+  const coaching = services[1];
+  const team = services[2];
 
   return <section id="services" className="program-section services-overview"><div className="container">
     <div className="section-heading"><div><span className="eyebrow">SERVICES</span><h2>Support for strategy, leaders, and teams.</h2></div><p>Choose the support that fits the work in front of you.</p></div>
-    <div className="service-overview-grid">{services.map(service => <article className="service-overview-card" key={service.title}>
-      <span className="eyebrow">{service.title}</span><p>{service.text}</p><Link className="text-link" to={service.to}>{service.action} <ArrowRight size={17} /></Link>
-    </article>)}</div>
+    <div className="service-overview-panels">
+      <div className="service-overview-panel service-overview-panel-teal">
+        {[advisory, team].map(service => <article className="service-overview-card" key={service.title}>
+          <span className="eyebrow">{service.title}</span><p>{service.text}</p><Link className="text-link" to={service.to}>{service.action} <ArrowRight size={17} /></Link>
+        </article>)}
+      </div>
+      <div className="service-overview-panel service-overview-panel-coral">
+        <article className="service-overview-card">
+          <span className="eyebrow">{coaching.title}</span><p>{coaching.text}</p><Link className="text-link" to={coaching.to}>{coaching.action} <ArrowRight size={17} /></Link>
+        </article>
+      </div>
+    </div>
     <Link className="text-link services-overview-link" to="/services">Explore all services <ArrowRight size={17} /></Link>
   </div></section>;
 }

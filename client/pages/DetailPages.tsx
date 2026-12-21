@@ -44,19 +44,19 @@ export function ServicesPage() {
     <span className="eyebrow">SERVICES</span>
     <h1>Practical support for leaders and organisations</h1>
     <div className="services-page-sections">
-      <section className="services-page-section" id="strategic-advisory">
+      <section className="services-page-section service-card-strategic" id="strategic-advisory">
         <span className="eyebrow">STRATEGIC ADVISORY</span>
         <h2>A thought partner for decisions that matter.</h2>
         <p>Work through strategic choices, organisational obstacles, and commercial priorities with an experienced advisor who connects the discussion to practical action.</p>
         <Link className="button button-primary" to="/contact?support=Strategic%20advisory">Discuss strategic advisory <ArrowRight size={17} /></Link>
       </section>
-      <section className="services-page-section">
+      <section className="services-page-section service-card-coaching">
         <span className="eyebrow">EXECUTIVE COACHING</span>
         <h2>Lead effectively as your responsibilities grow.</h2>
         <p>Strengthen judgment, delegation, and accountability while working through the challenges of your role.</p>
         <Link className="text-link" to="/leaders">Explore executive coaching <ArrowRight size={17} /></Link>
       </section>
-      <section className="services-page-section">
+      <section className="services-page-section service-card-team">
         <span className="eyebrow">TEAM DEVELOPMENT</span>
         <h2>Improve how your team works together.</h2>
         <p>Combine individual reflection, strengths-based development, and facilitated sessions to address real team challenges.</p>
@@ -66,7 +66,7 @@ export function ServicesPage() {
         </div>
         <Link className="text-link" to="/programs/team-development">Explore team development <ArrowRight size={17} /></Link>
       </section>
-      <section className="services-page-section leadership-lab-section">
+      <section className="services-page-section service-card-leadership-lab leadership-lab-section">
         <span className="eyebrow">LEADERSHIP LAB</span>
         <h2>A new programme in development.</h2>
         <p>The Leadership Lab is being shaped for managers ready to broaden their perspective, exercise judgment, and lead beyond their immediate responsibilities. Participants will bring a real workplace challenge and develop a practical action plan.</p>
